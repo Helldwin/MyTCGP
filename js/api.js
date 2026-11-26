@@ -3,8 +3,18 @@
 // servi via jsDelivr. Cache local (localStorage) pour éviter de re-télécharger à chaque visite.
 
 const DATA_BASE = "https://cdn.jsdelivr.net/npm/pokemon-tcg-pocket-database@latest/dist";
-const EXCHANGE_BASE = "https://cdn.jsdelivr.net/gh/flibustier/pokemon-tcg-exchange@main/public/images";
-const IMAGE_BASE = `${EXCHANGE_BASE}/cards-by-set`;
+// Novembre 2026 : dans le dépôt pokemon-tcg-exchange, `cards-by-set/` et `packs/` sont devenus
+// des liens symboliques vers un dépôt local non publié, et jsDelivr refuse désormais ce dépôt
+// (403 « Package size exceeded 50 MB » pour les fichiers récents). On passe donc par :
+//  - le site GitHub Pages pokemon-tcg.exchange pour les miniatures et les boosters : à jour, et
+//    avec `Access-Control-Allow-Origin: *` (vérifié) — requis par share-image.js, qui dessine
+//    les miniatures sur un canvas ;
+//  - le CDN cdn.pokemon-tcg.exchange pour les images en taille réelle (seul endroit où elles
+//    sont publiées), SANS en-tête CORS : à n'utiliser que dans des <img> classiques (fiche
+//    détaillée), jamais pour le canvas.
+const EXCHANGE_BASE = "https://pokemon-tcg.exchange/images";
+const IMAGE_BASE = "https://cdn.pokemon-tcg.exchange/images/cards-by-set";
+const THUMB_BASE = `${EXCHANGE_BASE}/thumbnails`;
 const RARITY_IMAGE_BASE = `${DATA_BASE}/images/rarities`;
 const PACK_IMAGE_BASE = `${EXCHANGE_BASE}/packs`;
 // Les logos vivent dans le dépôt Git de pokemon-tcg-pocket-database (accédé directement via
@@ -13,7 +23,7 @@ const PACK_IMAGE_BASE = `${EXCHANGE_BASE}/packs`;
 // est bien présent dans le dépôt et à jour à chaque nouvelle extension (contrairement à
 // pokemon-tcg-exchange, qui accuse parfois un peu de retard sur les toutes dernières sorties).
 const SET_LOGO_BASE = "https://cdn.jsdelivr.net/gh/flibustier/pokemon-tcg-pocket-database@main/dist/images/sets";
-const CACHE_KEY = "tcgp_data_cache_v7";
+const CACHE_KEY = "tcgp_data_cache_v8"; // v8 : nouvelles URL d'images (le cache stocke les URL)
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 
 // Traductions FR + couleurs pour les métadonnées qui n'existent qu'en anglais dans les données.
@@ -79,7 +89,7 @@ function cardImageUrl(setCode, number) {
 // grille (potentiellement des centaines de cartes à la fois) ; l'image complète ne sert
 // que dans la fiche détaillée d'une seule carte à la fois.
 function cardThumbUrl(setCode, number) {
-  return `${IMAGE_BASE}/thumbnails/${setCode}/${number}.webp`;
+  return `${THUMB_BASE}/${setCode}/${number}.webp`;
 }
 
 // Le logo n'existe pas toujours en français pour les extensions les plus récentes : l'appelant

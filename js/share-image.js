@@ -1,7 +1,8 @@
 // Génération d'images PNG côté navigateur (Canvas) : liste illustrée des cartes manquantes
 // d'une extension, et image de partage de la progression globale façon "tableau de badges".
-// Les hébergeurs d'images utilisés (jsDelivr) autorisent le CORS (`Access-Control-Allow-Origin:
-// *`, vérifié), donc les images chargées en crossOrigin="anonymous" peuvent être dessinées sur
+// Les miniatures (pokemon-tcg.exchange) et les logos (jsDelivr) autorisent le CORS
+// (`Access-Control-Allow-Origin: *`, vérifié) — PAS les images en taille réelle
+// (cdn.pokemon-tcg.exchange), qu'il ne faut donc pas utiliser ici. Donc les images chargées en crossOrigin="anonymous" peuvent être dessinées sur
 // un canvas puis exportées en PNG sans le "tainter".
 
 function loadImageCrossOrigin(url) {

@@ -54,9 +54,12 @@ uniquement dans le `localStorage` de ton navigateur (aucun compte, aucun serveur
   le chemin `/npm/` de jsDelivr — le dossier `dist/images/sets/` n'est pas inclus dans le paquet
   npm publié, seulement dans le dépôt). Repli français → anglais → texte "Logo introuvable".
 - Images de cartes et icônes de booster : dépôt associé
-  [pokemon-tcg-exchange](https://github.com/flibustier/pokemon-tcg-exchange). Miniatures pour la
-  grille (plus léger), pleine résolution pour la fiche détaillée. Repli "Image indisponible" /
-  "?" si une carte très récente n'est pas encore mirorée.
+  [pokemon-tcg-exchange](https://github.com/flibustier/pokemon-tcg-exchange), servies par son site
+  (`pokemon-tcg.exchange`, avec CORS, pour les miniatures et les boosters) et par son CDN
+  (`cdn.pokemon-tcg.exchange`, sans CORS, pour la pleine résolution). Le dépôt n'est plus
+  utilisable via jsDelivr (liens symboliques + limite de 50 Mo). Miniatures pour la grille et les
+  images de partage, pleine résolution pour la fiche détaillée. Repli "Image indisponible" / "?"
+  si une carte très récente n'est pas encore mirorée.
 
 Ces deux dépôts communautaires évoluent au fil des sorties du jeu — il est normal qu'une
 extension tout juste sortie manque temporairement d'images le temps que la communauté les ajoute.
